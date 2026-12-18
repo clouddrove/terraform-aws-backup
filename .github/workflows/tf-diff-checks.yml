@@ -1,0 +1,61 @@
+name: Terraform Plan Diff
+
+on:
+  pull_request:
+    branches:
+      - master
+    paths:
+      - '**/*.tf'
+      - '*.tf'
+      - '.github/workflows/tf-diff-checks.yml'
+
+permissions:
+  id-token: write
+  contents: read
+  pull-requests: write
+  issues: write
+
+jobs:
+  ec2-backup-plan-diff:
+    if: github.actor != 'dependabot[bot]'
+    uses: clouddrove/github-shared-workflows/.github/workflows/tf-diff-checks.yml@master
+    with:
+      terraform_directory: './examples/ec2-backup/'
+      target_branch: master
+      provider: aws
+      aws_region: us-east-1
+    secrets:
+      BUILD_ROLE: ${{ secrets.BUILD_ROLE }}
+
+  efs-backup-plan-diff:
+    if: github.actor != 'dependabot[bot]'
+    uses: clouddrove/github-shared-workflows/.github/workflows/tf-diff-checks.yml@master
+    with:
+      terraform_directory: './examples/efs-backup/'
+      target_branch: master
+      provider: aws
+      aws_region: us-east-1
+    secrets:
+      BUILD_ROLE: ${{ secrets.BUILD_ROLE }}
+
+  rds-backup-plan-diff:
+    if: github.actor != 'dependabot[bot]'
+    uses: clouddrove/github-shared-workflows/.github/workflows/tf-diff-checks.yml@master
+    with:
+      terraform_directory: './examples/rds-backup/'
+      target_branch: master
+      provider: aws
+      aws_region: us-east-1
+    secrets:
+      BUILD_ROLE: ${{ secrets.BUILD_ROLE }}
+
+  s3-backup-plan-diff:
+    if: github.actor != 'dependabot[bot]'
+    uses: clouddrove/github-shared-workflows/.github/workflows/tf-diff-checks.yml@master
+    with:
+      terraform_directory: './examples/s3-backup/'
+      target_branch: master
+      provider: aws
+      aws_region: us-east-1
+    secrets:
+      BUILD_ROLE: ${{ secrets.BUILD_ROLE }}
